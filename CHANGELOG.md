@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Changed
+- Relative humidity is now published at `environment.<path2>.relativeHumidity`. Update subscriptions to the deprecated `.humidity` path. Values are still ratios from 0 to 1.
+
 ### Fixed
 - No more `Uncaught exception: TypeError: Reduce of empty array with no initial value` at the end of the burn-in when the sensor delivered no gas readings (sensor missing or failing). The burn-in is extended until readings arrive.
 - The plugin no longer publishes `null` for temperature, humidity, pressure, gas and air quality every few seconds when the sensor is missing or a read fails. Those nulls overrode any other source for the same paths (e.g. `environment.outside.pressure`). The failure is now reported once through the plugin status in the admin UI.
