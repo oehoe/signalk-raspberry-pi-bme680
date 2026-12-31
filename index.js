@@ -48,8 +48,8 @@ module.exports = function (app) {
       },
       path2: {
         type: 'string',
-        title: 'SignalK Path for humidity',
-        description: 'This is used to build the path in Signal K for the humidity. It will be appended to \'environment\'',
+        title: 'SignalK Path for relative humidity',
+        description: 'For example, outside publishes the humidity ratio at environment.outside.relativeHumidity',
         default: 'inside'
       },
       path3: {
@@ -127,7 +127,7 @@ module.exports = function (app) {
     function createDeltaMessage (temperature, humidity, pressure, gas_resistance, air_quality_index) {
       const values = [
         { 'path': 'environment.' + options.path1 + '.temperature', 'value': temperature },
-        { 'path': 'environment.' + options.path2 + '.humidity', 'value': humidity },
+        { 'path': 'environment.' + options.path2 + '.relativeHumidity', 'value': humidity },
         { 'path': 'environment.' + options.path3 + '.pressure', 'value': pressure },
         { 'path': 'environment.' + options.path4 + '.gas', 'value': gas_resistance }
       ]
